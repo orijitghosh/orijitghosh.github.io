@@ -6,7 +6,6 @@
   ('cv', 'cv.html', 'CV'),
   ('teaching', 'teaching.html', 'Teaching'),
 ] -%}
-{%- set city = config.location.split(',')[0] -%}
 <!DOCTYPE html>
 <html lang="en" data-theme="light" data-page="{{ active }}">
 <head>
@@ -115,17 +114,9 @@
 
       <div class="foot__body">
         <div class="foot__about">
-          <p class="foot__who">
-            <strong>{{ config.name }}</strong>{% if config.name_native %} <span class="bn foot__native" lang="bn">{{ config.name_native }}</span>{% endif %}
-          </p>
-          <p class="foot__note">
-            {{ (config.footer_note or ('Always happy to chat about circadian rhythms, sleep genetics, <em>Drosophila</em>, or R tools — write to' if is_owner else 'Questions or collaborations — write to')) | safe }}
-            <a class="link" href="mailto:{{ config.email }}">{{ config.email }}</a>
-            <button class="copy-chip" type="button" data-copy="{{ config.email }}"><span data-copy-label>copy</span></button>
-          </p>
-          <p class="foot__tz">
-            Currently in {{ config.location }} (<span data-tz-clock data-tz="{{ config.timezone }}">--:--</span> local<span data-tz-you>, <span data-clock-short>--:--</span> for you</span><span data-tz-same hidden>, same timezone as you</span>).
-          </p>
+          <p class="foot__who"><strong>{{ config.name }}</strong>{% if config.name_native %} <span class="bn foot__native" lang="bn">{{ config.name_native }}</span>{% endif %}</p>
+          <p class="foot__note">{{ config.designation }}, {{ config.affiliation }} · {{ config.location }}</p>
+          <p class="foot__note"><a class="link" href="mailto:{{ config.email }}">{{ config.email }}</a></p>
         </div>
 
         <div class="foot__links">
@@ -136,33 +127,14 @@
       </div>
 
       <div class="foot__base">
-        <span>© {{ config.copyright_year }} {{ config.name }} · Static HTML built from CSVs &amp; Python</span>
-        <div class="foot__base-right">
-          <button class="foot__term" type="button" data-term-open title="Open terminal shortcut"><span class="kbd">`</span> terminal</button>
-          <button type="button" data-top>Top ↑</button>
-        </div>
+        <span>© {{ config.copyright_year }} {{ config.name }}</span>
+        <button type="button" data-top>Top ↑</button>
       </div>
     </div>
   </footer>
   {% endblock %}
 
-  <script type="application/json" id="ag-data">{{ {
-    'name': config.name,
-    'native': config.name_native,
-    'designation': config.designation,
-    'affiliation': config.affiliation,
-    'location': config.location,
-    'email': config.email,
-    'github': 'https://github.com/' ~ config.github,
-    'scholar': config.scholar_url,
-    'cv': root ~ config.cv_pdf,
-    'bio': config.bio,
-    'tags': config.tags,
-    'root': root,
-    'pages': nav_items | map('list') | list,
-  } | tojson }}</script>
   <script src="{{ root }}assets/js/site.js" defer></script>
   {% block scripts %}{% endblock %}
-  <script src="{{ root }}assets/js/terminal.js" defer></script>
 </body>
 </html>

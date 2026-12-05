@@ -1,4 +1,4 @@
-# Starter configuration — copy to config.yaml (`cp config.example.yaml config.yaml`)
+# Starter configuration: copy to config.yaml (`cp config.example.yaml config.yaml`)
 name: "Jane Doe"
 name_native: ""
 site_subtitle: "Computational Biology"
@@ -7,7 +7,6 @@ affiliation: "Example University"
 advisor: ""
 email: "jane.doe@example.edu"
 location: "Boston, MA"
-timezone: "America/New_York"
 github: "janedoe"
 scholar_url: "https://scholar.google.com/citations?user=YOUR_ID"
 cv_pdf: "assets/cv.pdf"
@@ -21,11 +20,6 @@ author_bold_patterns:
 bio:
   - 'I am a researcher at <a href="https://example.edu">Example University</a> studying ...'
   - 'Previously, I completed my PhD at ...'
-
-tags:
-  - "Topic One"
-  - "Topic Two"
-  - "Topic Three"
 
 home_page:
   news_count: 7

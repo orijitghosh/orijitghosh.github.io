@@ -1,6 +1,6 @@
 # zeitgeber
 
-A personal academic website, built around the thing I study: the daily clock. It comes with a CSV-based content management system. Edit your publications, news, CV, and repos in spreadsheets, push to GitHub, and a GitHub Actions workflow builds and deploys the site automatically. No databases, no frameworks, no CMS logins.
+A personal academic website built around the daily clock. Edit publications, news, CV entries, and repositories in CSV files, push to GitHub, and a GitHub Actions workflow builds and deploys plain static HTML, CSS, and JavaScript automatically.
 
 Live: [orijitghosh.github.io](https://orijitghosh.github.io)
 
@@ -8,19 +8,17 @@ Live: [orijitghosh.github.io](https://orijitghosh.github.io)
 
 ## What it looks like
 
-- **The site keeps circadian time.** Your local clock is converted to Zeitgeber time (ZT0 = 06:00). The theme follows the sun (warm cotton paper from 06:00 to 18:00, dark slate otherwise) unless you pick one, and the nav mark is a 24-hour dial whose hand moves through the day.
-- **Personal research figures on the live demo (excluded on forks):** On [orijitghosh.github.io](https://orijitghosh.github.io), the home page includes two bespoke simulations for my own work—a double-plotted *Drosophila* actogram (free-running period τ and *period* alleles) and a generative four-state hidden Markov model. **These two figures are personal to my site and are automatically excluded when you build your own website from a fork** (as soon as you change `github:` in `config.yaml`, or if you start from `config.example.yaml`).
-- **Calm, zero-clutter typography:** immediate rendering with no intro preloaders, custom cursors, or scroll-jacking—just readable prose, selected publication summaries, and structured CV/code pages.
-- **Publications** get a filter pill, live search with highlighting (press `/`), and a year histogram that doubles as navigation. Link a search with `publications.html?q=sleep`.
-- **A tiny shell** (`terminal.js`, press `` ` `` anywhere or use the footer button) and an interactive fly arena tucked onto the `404.html` page.
-- Everything respects `prefers-reduced-motion`, works with a keyboard, and prints cleanly. The ochre and dusk-violet palette separates by luminance as well as hue, so it holds up for colour-blind readers.
-- No frameworks and no build step for the front end: plain CSS and classic `defer` scripts, so opening `index.html` straight from disk works.
+- **Circadian time and day/night theme:** Your local clock is converted to Zeitgeber time (ZT0 = 06:00). The theme follows the sun (warm cotton paper from 06:00 to 18:00, dark slate otherwise) unless you pick one manually, and the nav mark is a 24-hour dial whose hand moves through the day.
+- **Personal research figures on the live site (excluded on forks):** On [orijitghosh.github.io](https://orijitghosh.github.io), the home page includes two simulations for my own work—a double-plotted *Drosophila* actogram (free-running period τ and *period* alleles) and a generative four-state hidden Markov model. **These two figures are personal to my site and are automatically excluded when you build your own website from a fork** (once you change `github:` in `config.yaml`, or if you start from `config.example.yaml`).
+- **Publications:** Filter pills, live search with highlighting (press `/`, or link a search with `publications.html?q=sleep`), a clickable year-bar histogram, and BibTeX export.
+- **404 fly arena:** An interactive *Drosophila* arena on `404.html`.
+- **Plain static HTML, CSS, and JS:** `build.py` outputs standalone HTML pages styled with plain CSS and `defer` scripts, so `index.html` opens directly from disk. Layouts respect `prefers-reduced-motion`, keyboard navigation, and print stylesheets, with luminance-separated ochre and dusk-violet accents.
 
 ## Pages
 
 | Page | Content source |
 |---|---|
-| **About** (home) | `config.yaml` (bio, tags) + `data/news.csv` + `data/publications.csv` (selected) |
+| **About** (home) | `config.yaml` (bio, contact, research copy) + `data/news.csv` + `data/publications.csv` (selected) |
 | **publications** | `data/publications.csv` — auto-sorted by year, author name auto-bolded |
 | **repositories** | `data/repositories.csv` — language color dots from config |
 | **cv** | `data/education.csv` + `data/experience.csv` + `data/awards.csv` |
@@ -48,7 +46,7 @@ pip install -r requirements.txt
 
 ### Make it yours
 
-1. **Edit `config.yaml`** (or start fresh with `cp config.example.yaml config.yaml`) — replace my name, `github` username, bio, email, affiliation, tags, Google Scholar URL, etc. with yours.
+1. **Edit `config.yaml`** (or start fresh with `cp config.example.yaml config.yaml`) — replace my name, `github` username, bio, contact info, affiliation, research copy, Google Scholar URL, etc. with yours.
    > **Note:** The interactive actogram and hidden Markov model figures on my live site are personal to my research and are **automatically omitted** once `github:` is no longer `orijitghosh`. Your home page will cleanly show **About → Selected publications → Recent updates** (or you can add optional plain-text `research.topics` in `config.yaml`).
 
 2. **Edit the CSV files in `data/`** — they're already there with my data as examples. Replace the rows with your own:
@@ -149,7 +147,7 @@ Replace `assets/profile.webp` and `assets/profile-720.jpg` (a 720×720 fallback)
 
 ```
 .
-├── config.yaml              # personal info, display settings, language colors
+├── config.yaml              # bio, contact, research copy, display settings, language colors
 ├── build.py                 # reads CSVs + config, renders Jinja2 templates to HTML
 ├── requirements.txt         # jinja2, pandas, pyyaml, pytest
 │
@@ -177,8 +175,7 @@ Replace `assets/profile.webp` and `assets/profile-720.jpg` (a 720×720 fallback)
 │   ├── js/site.js           # core: theme + ZT clock, mobile menu, copy email
 │   ├── js/flies.js          # 404 page fly arena
 │   ├── js/research.js       # interactive actogram + sleep-state HMM
-│   ├── js/publications.js   # filters, search, year histogram
-│   ├── js/terminal.js       # the ` shell
+│   ├── js/publications.js   # filters, search, year histogram, BibTeX
 │   ├── profile.webp / profile-720.jpg
 │   └── CV_AG_11202026.pdf   # downloadable CV (swap with your own)
 │

@@ -1,5 +1,4 @@
 {% extends 'base.html.j2' %}
-{% from '_macros.html.j2' import arrow %}
 
 {% block title %}Publications — {{ config.name }}{% endblock %}
 {% block description %}{% if is_owner %}{{ pub_count }} publications ({{ pub_year_range }}) by {{ config.name }} on circadian rhythms, sleep genetics and chronobiology.{% else %}{{ pub_count }} publications ({{ pub_year_range }}) by {{ config.name }}.{% endif %}{% endblock %}
@@ -36,11 +35,10 @@
         <button class="seg__btn" type="button" aria-pressed="false" data-filter="first">First &amp; co-first<span>{{ first_author_count }}</span></button>
         <button class="seg__btn" type="button" aria-pressed="false" data-filter="selected">Selected<span>{{ selected_count }}</span></button>
       </div>
-      <label class="search" data-search-box>
+      <label class="search">
         <span class="sr-only">Search publications</span>
         <svg viewBox="0 0 24 24" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
-        <input type="search" placeholder="Search titles, authors, venues…" autocomplete="off" spellcheck="false" data-search />
-        <kbd class="search__kbd" aria-hidden="true">/</kbd>
+        <input type="search" placeholder="Search publications…" autocomplete="off" spellcheck="false" data-search />
       </label>
     </div>
     <p class="pubs__status" data-status aria-live="polite">Showing all {{ pub_count }}</p>
@@ -51,21 +49,11 @@
       <ol class="ygroup__list" aria-label="{{ group.grouper }}">
         {%- for pub in group.list %}
         <li class="pub" data-pub data-year="{{ group.grouper }}" data-first="{{ pub.is_first_author | int }}" data-selected="{{ pub.is_selected | int }}" data-search="{{ pub.search_text }}">
-          <span class="pub__num" aria-hidden="true">{{ '%02d' | format(pub_count - pub.number + 1) }}</span>
           <div class="pub__body">
             <h3 class="pub__title">{% if pub.url %}<a href="{{ pub.url }}" target="_blank" rel="noopener">{{ pub.title }}</a>{% else %}{{ pub.title }}{% endif %}</h3>
             <p class="pub__authors">{{ pub.authors_html | safe }}</p>
-            <p class="pub__venue"><em>{{ pub.venue }}</em>{% if pub.note %} · {{ pub.note }}{% endif %}</p>
-            <div class="pub__badges">
-              {%- if pub.is_cofirst %}<span class="badge badge--sun">Co-first author</span>{% elif pub.is_first_author %}<span class="badge badge--sun">First author</span>{% endif %}
-              {%- if pub.is_selected %}<span class="badge">Selected</span>{% endif %}
-              {%- if 'rxiv' in pub.venue | lower %}<span class="badge">Preprint</span>{% endif %}
-              <button class="badge badge--btn" type="button" data-bibtex="{{ pub.bibtex }}" aria-label="Copy BibTeX citation for {{ pub.title }}">BibTeX</button>
-            </div>
+            <p class="pub__venue"><em>{{ pub.venue }}</em>{% if pub.note %} · {{ pub.note }}{% endif %} · <button class="pub__cite" type="button" data-bibtex="{{ pub.bibtex }}" aria-label="Copy BibTeX citation for {{ pub.title }}">BibTeX</button></p>
           </div>
-          {%- if pub.url %}
-          <a class="pub__go" href="{{ pub.url }}" target="_blank" rel="noopener" aria-label="Open {{ pub.title }}">{{ arrow(size=15) }}</a>
-          {%- endif %}
         </li>
         {%- endfor %}
       </ol>

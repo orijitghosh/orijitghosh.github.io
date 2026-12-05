@@ -1,6 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════════
    site.js — Quiet core utilities: clocks, day/night theme, mobile menu.
-   Exposes window.AG for page figures, publication search, and terminal.
+   Exposes window.AG for page figures and publication search.
    ═══════════════════════════════════════════════════════════════════ */
 (function () {
   'use strict';
@@ -16,8 +16,6 @@
   var AG = window.AG = window.AG || {};
   AG.$ = $; AG.$$ = $$; AG.clamp = clamp; AG.lerp = lerp; AG.pad = pad;
   AG.reduced = function () { return reduceMQ.matches; };
-  AG.data = {};
-  try { AG.data = JSON.parse($('#ag-data').textContent); } catch (e) {}
 
   /* ── Zeitgeber time (lights on at 06:00 = ZT0, lights off at 18:00 = ZT12) */
   AG.now = function () {
@@ -153,22 +151,10 @@
   });
 
   /* ── Clocks ───────────────────────────────────────────────────────── */
-  var tzFmt = {};
   function updateClocks() {
     var n = AG.now(), zt = Math.floor(n.zt), ztm = Math.floor((n.zt - zt) * 60);
     $$('[data-clock]').forEach(function (el) {
       el.innerHTML = el.closest('.menu') ? n.hhmm + ' · ZT' + pad(zt) : n.hhmm + ' · <b>ZT' + pad(zt) + '</b>';
-    });
-    $$('[data-clock-short]').forEach(function (el) { el.textContent = n.hhmm; });
-    $$('[data-tz-clock]').forEach(function (el) {
-      var tz = el.getAttribute('data-tz');
-      try {
-        tzFmt[tz] = tzFmt[tz] || new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit', hour12: false });
-        el.textContent = tzFmt[tz].format(new Date());
-        var box = el.parentNode, same = el.textContent === n.hhmm;
-        var you = $('[data-tz-you]', box), sm = $('[data-tz-same]', box);
-        if (you && sm) { you.hidden = same; sm.hidden = !same; }
-      } catch (e) { el.textContent = '—'; }
     });
     $$('[data-dial-mark]').forEach(function (svg) {
       var h = $('.mk-hand', svg);
@@ -183,26 +169,10 @@
     });
   }
 
-  /* ── Small utilities (back to top, copy email, 404 path) ─────────── */
+  /* ── Small utilities (back to top, 404 path) ──────────────────────── */
   $$('[data-top]').forEach(function (b) {
     b.addEventListener('click', function () {
       scrollTo({ top: 0, behavior: reduceMQ.matches ? 'auto' : 'smooth' });
-    });
-  });
-  $$('[data-copy]').forEach(function (b) {
-    var lbl = $('[data-copy-label]', b) || b, orig = lbl.textContent;
-    b.addEventListener('click', function () {
-      var done = function () {
-        lbl.textContent = 'copied ✓';
-        setTimeout(function () { lbl.textContent = orig; }, 1800);
-      };
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(b.getAttribute('data-copy')).then(done, function () {
-          lbl.textContent = b.getAttribute('data-copy');
-        });
-      } else {
-        lbl.textContent = b.getAttribute('data-copy');
-      }
     });
   });
   $$('[data-nf-path]').forEach(function (el) {

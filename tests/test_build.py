@@ -464,6 +464,10 @@ def test_build_renders_circadian_horizon_with_configured_identity(tmp_path):
     assert 'data-actogram' in homepage
     assert 'data-hypnogram' in homepage
     assert 'assets/js/research.js' in homepage
+    assert "Static HTML built from" not in homepage
+    assert "same timezone as you" not in homepage
+    assert "terminal.js" not in homepage
+    assert "Always happy to chat" not in homepage
 
 
 def test_fork_omits_personal_actogram_and_hmm_figures(tmp_path):

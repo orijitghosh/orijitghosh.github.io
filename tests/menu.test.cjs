@@ -70,34 +70,3 @@ test('desktop resize closes the menu and focuses visible desktop navigation', ()
   assert.equal(p.document.activeElement, p.nav);
   assert.equal(p.key('Tab'), false);
 });
-
-test('terminal opening waits until the mobile menu is closed, and closes on Escape or outside click', () => {
-  const p = menuPage(), docListeners = {};
-  const origDocAdd = p.document.addEventListener;
-  p.document.addEventListener = (n, f) => { docListeners[n] = f; origDocAdd(n, f); };
-  let appended = 0, openState = false, termEl = null;
-  const widget = { value: '', innerHTML: '', scrollHeight: 0, focus() {}, addEventListener() {}, appendChild() {},
-    setAttribute() {}, contains: () => false };
-  p.document.body.appendChild = el => { appended++; termEl = el; };
-  p.document.createElement = () => ({
-    ...widget,
-    contains(t) { return t === this; },
-    classList: { add(c) { if (c === 'is-open') openState = true; }, remove(c) { if (c === 'is-open') openState = false; }, contains: c => c === 'is-open' && openState },
-    querySelector: () => ({ ...widget })
-  });
-  const query = p.document.querySelector;
-  p.document.querySelector = s => s === '[data-menu-toggle][aria-expanded="true"]'
-    ? (p.button.getAttribute('aria-expanded') === 'true' ? p.button : null) : query(s);
-  const AG = p.sandbox.window.AG;
-  AG.now = () => ({ hhmm: '12:00', zt: 6 }); AG.phase = () => ({ name: 'Siesta' });
-  vm.runInNewContext(readFileSync(join(__dirname, '../assets/js/terminal.js'), 'utf8'), p.sandbox);
-  p.open(); AG.terminal.open(); assert.equal(appended, 0);
-  p.close(); AG.terminal.open(); assert.equal(appended, 1); assert.equal(openState, true);
-  docListeners.keydown({ key: 'Escape', preventDefault() {} });
-  assert.equal(openState, false);
-  assert.equal(p.document.activeElement, p.button);
-  AG.terminal.open(); assert.equal(openState, true);
-  docListeners.pointerdown({ target: p.main });
-  assert.equal(openState, false);
-  assert.ok(termEl);
-});

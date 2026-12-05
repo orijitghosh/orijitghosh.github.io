@@ -79,7 +79,7 @@ That renders as a `<ul>` with three `<li>` items.
 
 ### Updating the CV PDF
 
-The downloadable CV PDF is set by `cv_pdf` in `config.yaml`. The CV page, footer links, and terminal shortcut all use this setting. To update it:
+The downloadable CV PDF is set by `cv_pdf` in `config.yaml`. Both the CV page and footer links use this setting. To update it:
 
 1. Place the new PDF in `assets/` (e.g., `assets/CV_AG_NEWDATE.pdf`)
 2. Set `cv_pdf` in `config.yaml` to the new path (currently `assets/CV_AG_11202026.pdf`)
@@ -97,7 +97,7 @@ Edit `data/service.csv`. The `category` column groups items into one of four sec
 
 Use the `order` column to control display order within a category (lower = first).
 
-## Updating personal info (bio, tags, contact)
+## Updating personal info (bio, contact, research copy)
 
 Edit `config.yaml` (this file is committed and public — don't put secrets there).
 

@@ -6,18 +6,13 @@ affiliation: "National Heart, Lung, and Blood Institute"
 advisor: "Susan T. Harbison"
 email: "arijitghosh2009@gmail.com"
 location: "Bethesda, MD"
-# IANA timezone of `location` (drives the "it's 14:32 in Bethesda" clock in the footer)
-timezone: "America/New_York"
 github: "orijitghosh"
 scholar_url: "https://scholar.google.co.in/citations?user=Nuaw_FoAAAAJ&hl=en"
 # Downloadable CV (path relative to the site root)
 cv_pdf: "assets/CV_AG_11202026.pdf"
 
-# One-liner under the name in the hero (HTML allowed)
-tagline: 'Visiting postdoctoral fellow at the <abbr title="National Institutes of Health">NIH</abbr>, studying how the circadian clock and sleep shape each other.'
-
 # Lead sentence at the top of the Research section (HTML allowed).
-statement: 'In the lab, I record behavior across thousands of fruit flies over days of light and darkness, then pair statistical models with quantitative genetics to ask how the <em>circadian clock</em> and <em>sleep</em> genetic networks talk to each other.'
+statement: 'I combine high-throughput behavioral recordings in <em>Drosophila</em> with statistical modeling and quantitative genetics to study how circadian and sleep genetic networks interact.'
 
 # Author name patterns to auto-bold in publications.
 # String matching is case-sensitive. Order matters: longer patterns first.
@@ -33,30 +28,21 @@ bio:
   - 'My work combines behavioral recordings in <em>Drosophila</em> with statistical modeling, quantitative genetics, and multi-omics. Earlier, during my integrated MSc at <a href="https://www.niser.ac.in/">NISER, Bhubaneswar</a>, I studied thermo-sensitive Transient Receptor Potential (TRP) ion channels and their role in osteogenesis using primary bone cells, rodent models, pharmacology, and molecular dynamics.'
   - 'I grew up in <a href="https://en.wikipedia.org/wiki/Bardhaman">Burdwan, West Bengal</a>, went to school at <a href="https://rkmvp.org/">RKMV Purulia</a> and <a href="https://www.rkmvnarendrapur.org/">RKMV Narendrapur</a>, and moved from Bhubaneswar to Bengaluru before coming to Bethesda. Outside the lab, I enjoy photography, science fiction, good food, and building small open-source R packages (including hand-drawn plots in <a href="https://github.com/orijitghosh/ggsketch">ggsketch</a> and Indian landscape palettes in <a href="https://github.com/orijitghosh/prakriti">prakriti</a>).'
 
-# Tag pills shown on home page
-tags:
-  - "Circadian Rhythms"
-  - "Sleep Genetics"
-  - "Quantitative Genetics"
-  - "Multi-omics"
-  - "Drosophila"
-  - "Statistical Modeling"
-
 # Display options
 home_page:
   news_count: 7
   selected_publications_count: 6
 
 # Research section on the home page.
-# Note for forks: `actogram` and `sleep_states` power Arijit's bespoke interactive
+# Note for forks: `actogram` and `sleep_states` power Arijit's interactive
 # simulations and are automatically omitted once `github` is changed above.
 # Delete `research:` to skip this section, or use `topics: [{title, text: [...]}]` for plain text.
 research:
   actogram:
     title: "Reading an actogram"
     text:
-      - 'Most mornings in chronobiology start by looking at an <em>actogram</em>: each row plots 48 hours of a single fly’s movement, two days side by side so rhythms crossing midnight stay continuous. Under a 12:12 light–dark cycle (days 1–7), wild-type flies anticipate dawn and dusk with a quiet midday siesta in between.'
-      - 'When we switch the incubator to constant darkness (DD, day 8 onward), those peaks keep recurring on internal time, drifting each day according to the fly’s free-running period, τ. Try the classic <em>period</em> alleles below—first isolated by Konopka &amp; Benzer in 1971—or drag the slider to see how clock speed reshapes behavior.'
+      - 'An <em>actogram</em> plots 48 hours of a fly’s locomotor activity per row, placing consecutive days side by side so rhythms crossing midnight stay continuous. Under a 12:12 light–dark cycle (days 1–7), wild-type flies show morning and evening activity peaks separated by a midday siesta.'
+      - 'In constant darkness (DD, day 8 onward), activity continues to cycle at the fly’s endogenous free-running period, τ. Select one of the classic <em>period</em> alleles isolated by Konopka &amp; Benzer (1971) or adjust τ with the slider to see how clock speed shifts daily phase.'
   sleep_states:
     title: "Inferring hidden sleep states"
     text:

@@ -12,14 +12,10 @@
   if (!root) return;
 
   var seg = $('[data-seg]', root), pill = $('.seg__pill', seg), btns = $$('[data-filter]', seg);
-  var searchBox = $('[data-search-box]', root), input = $('[data-search]', root), status = $('[data-status]', root), empty = $('[data-empty]', root);
+  var input = $('[data-search]', root), status = $('[data-status]', root), empty = $('[data-empty]', root);
   var groups = $$('[data-ygroup]', root), pubs = $$('[data-pub]', root), bars = $$('.ybar'), ybarsCap = $('[data-ybars-cap]');
   var defaultYCap = ybarsCap ? ybarsCap.textContent : '';
   var total = pubs.length, filter = 'all', query = '';
-
-  function syncSearchBox() {
-    if (searchBox && input) searchBox.classList.toggle('has-value', Boolean(input.value.trim()));
-  }
 
   function fold(s) { return (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
   pubs.forEach(function (p) {
@@ -57,7 +53,11 @@
     if (!terms.length) return;
     var re = new RegExp('(' + terms.map(esc).join('|') + ')', 'gi');
     var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null), nodes = [];
-    while (walker.nextNode()) nodes.push(walker.currentNode);
+    while (walker.nextNode()) {
+      var cur = walker.currentNode;
+      if (cur.parentNode && cur.parentNode.closest && cur.parentNode.closest('[data-bibtex]')) continue;
+      nodes.push(cur);
+    }
     nodes.forEach(function (n) {
       var raw = n.nodeValue, folded = fold(raw);
       if (folded.length !== raw.length) return; /* composed characters: skip rather than misalign */
@@ -122,12 +122,11 @@
   var tm;
   if (input) {
     input.addEventListener('input', function () {
-      syncSearchBox();
       clearTimeout(tm);
       tm = setTimeout(function () { query = input.value; apply(); }, 110);
     });
     input.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && input.value) { e.stopPropagation(); input.value = ''; query = ''; syncSearchBox(); apply(); }
+      if (e.key === 'Escape' && input.value) { e.stopPropagation(); input.value = ''; query = ''; apply(); }
     });
   }
   addEventListener('keydown', function (e) {
@@ -163,7 +162,7 @@
       var y = b.getAttribute('data-year'), g = document.getElementById('y' + y);
       if (!g) return;
       if (g.classList.contains('is-hidden')) {
-        filter = 'all'; query = ''; if (input) input.value = ''; syncSearchBox();
+        filter = 'all'; query = ''; if (input) input.value = '';
         btns.forEach(function (x) { x.setAttribute('aria-pressed', String(x.getAttribute('data-filter') === 'all')); });
         placePill(true); apply();
       }
@@ -174,18 +173,19 @@
   });
 
   /* ── BibTeX copy buttons ───────────────────────────────────────── */
-  $$('[data-bibtex]', root).forEach(function (btn) {
-    var orig = btn.textContent, timer = 0;
-    btn.addEventListener('click', function () {
-      var bib = btn.getAttribute('data-bibtex') || '';
-      var done = function () {
-        btn.textContent = 'Copied ✓';
-        btn.classList.add('is-copied');
-        clearTimeout(timer);
-        timer = setTimeout(function () { btn.textContent = orig; btn.classList.remove('is-copied'); }, 1800);
-      };
-      if (navigator.clipboard) navigator.clipboard.writeText(bib).then(done, function () {});
-    });
+  root.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('[data-bibtex]') : null;
+    if (!btn || !root.contains(btn)) return;
+    var bib = btn.getAttribute('data-bibtex') || '';
+    var orig = btn.getAttribute('data-orig') || btn.textContent;
+    btn.setAttribute('data-orig', orig);
+    var done = function () {
+      btn.textContent = 'Copied ✓';
+      btn.classList.add('is-copied');
+      clearTimeout(btn._timer);
+      btn._timer = setTimeout(function () { btn.textContent = orig; btn.classList.remove('is-copied'); }, 1800);
+    };
+    if (navigator.clipboard) navigator.clipboard.writeText(bib).then(done, function () {});
   });
 
   /* ── scroll-spy: the year currently on screen lights up ────────── */
@@ -203,6 +203,6 @@
   /* Pre-fill from ?q= so searches can be linked */
   try {
     var q = new URLSearchParams(location.search).get('q');
-    if (q && input) { input.value = q; query = q; syncSearchBox(); apply(); }
+    if (q && input) { input.value = q; query = q; apply(); }
   } catch (e) {}
 })();
