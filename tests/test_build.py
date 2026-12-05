@@ -404,6 +404,33 @@ def test_process_publications_search_text():
     assert pubs[0]["search_text"] == "vanessa apps ghosh a  sheeba v j bio  2022"
 
 
+def test_format_bibtex_article_and_chapter():
+    art = build.format_bibtex({
+        "year": 2022,
+        "title": "VANESSA — Shiny Apps for Sleep Data",
+        "authors": "Ghosh Arijit; *Sheeba Vasu; et al.",
+        "venue": "Journal of Biological Rhythms",
+        "url": "https://example.org/vanessa",
+        "note": "",
+    })
+    assert art.startswith("@article{ghosh2022vanessa,\n")
+    assert "author = {Ghosh, Arijit and Sheeba, Vasu and others}" in art
+    assert "journal = {Journal of Biological Rhythms}" in art
+    assert "url = {https://example.org/vanessa}" in art
+
+    chap = build.format_bibtex({
+        "year": 2024,
+        "title": "The Genetics of Sleep in Drosophila",
+        "authors": "Singh Narendra Pratap; Ghosh Arijit",
+        "venue": "In Genetics of Sleep and Sleep Disorders",
+        "url": "",
+        "note": "Springer",
+    })
+    assert chap.startswith("@incollection{singh2024genetics,\n")
+    assert "booktitle = {Genetics of Sleep and Sleep Disorders}" in chap
+    assert "publisher = {Springer}" in chap
+
+
 def test_year_histogram_fills_gaps():
     assert build.year_histogram([2020, 2022, 2022]) == [
         {"year": 2020, "count": 1},

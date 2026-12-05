@@ -151,7 +151,6 @@
       if (e.key === 'ArrowUp') { if (hi > 0) { hi--; input.value = hist[hi]; } e.preventDefault(); }
       else if (e.key === 'ArrowDown') { if (hi < hist.length - 1) { hi++; input.value = hist[hi]; } else { hi = hist.length; input.value = ''; } e.preventDefault(); }
       else if (e.key === 'Tab') { e.preventDefault(); complete(); }
-      else if (e.key === 'Escape') { e.preventDefault(); close(); }
       else if (e.key === 'l' && e.ctrlKey) { e.preventDefault(); out.innerHTML = ''; }
       else if (e.key === '`' && !input.value) { e.preventDefault(); close(); }
     });
@@ -179,11 +178,22 @@
   AG.terminal = { open: open, close: close };
 
   document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && term && term.classList.contains('is-open')) {
+      e.preventDefault();
+      close();
+      return;
+    }
     if (e.key !== '`' || e.metaKey || e.ctrlKey || e.altKey) return;
     var t = e.target;
     if (t && (t.isContentEditable || /^(input|textarea|select)$/i.test(t.tagName))) return;
     e.preventDefault();
     if (term && term.classList.contains('is-open')) close(); else open();
+  });
+  document.addEventListener('pointerdown', function (e) {
+    if (!term || !term.classList.contains('is-open')) return;
+    var t = e.target;
+    if (term.contains(t) || (t && t.closest && t.closest('[data-term-open]'))) return;
+    close();
   });
   AG.$$('[data-term-open]').forEach(function (b) { b.addEventListener('click', open); });
 })();

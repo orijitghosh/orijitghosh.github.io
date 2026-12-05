@@ -14,7 +14,7 @@
       {%- if pub_histogram %}
       {%- set maxc = pub_histogram | map(attribute='count') | max %}
       <div class="ybars" data-ybars>
-        <span class="ybars__cap">By year · click to jump</span>
+        <span class="ybars__cap" data-ybars-cap>By year · click to jump</span>
         <div class="ybars__plot" data-max="{{ maxc }}">
           {%- for b in pub_histogram %}
           <button class="ybar" type="button" data-year="{{ b.year }}" data-n="{{ b.count }}" style="--h:{{ '%.3f' | format(b.count / maxc) }}"{% if not b.count %} disabled{% endif %} aria-label="{{ b.year }}: {{ b.count }} publication{{ '' if b.count == 1 else 's' }}">
@@ -36,10 +36,11 @@
         <button class="seg__btn" type="button" aria-pressed="false" data-filter="first">First &amp; co-first<span>{{ first_author_count }}</span></button>
         <button class="seg__btn" type="button" aria-pressed="false" data-filter="selected">Selected<span>{{ selected_count }}</span></button>
       </div>
-      <label class="search">
+      <label class="search" data-search-box>
         <span class="sr-only">Search publications</span>
         <svg viewBox="0 0 24 24" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
-        <input type="search" placeholder="Search titles, authors, journals… (press /)" autocomplete="off" spellcheck="false" data-search />
+        <input type="search" placeholder="Search titles, authors, venues…" autocomplete="off" spellcheck="false" data-search />
+        <kbd class="search__kbd" aria-hidden="true">/</kbd>
       </label>
     </div>
     <p class="pubs__status" data-status aria-live="polite">Showing all {{ pub_count }}</p>
@@ -49,19 +50,18 @@
       <h2 class="ygroup__year">{{ group.grouper }}</h2>
       <ol class="ygroup__list" aria-label="{{ group.grouper }}">
         {%- for pub in group.list %}
-        <li class="pub" data-pub data-first="{{ pub.is_first_author | int }}" data-selected="{{ pub.is_selected | int }}" data-search="{{ pub.search_text }}">
+        <li class="pub" data-pub data-year="{{ group.grouper }}" data-first="{{ pub.is_first_author | int }}" data-selected="{{ pub.is_selected | int }}" data-search="{{ pub.search_text }}">
           <span class="pub__num" aria-hidden="true">{{ '%02d' | format(pub_count - pub.number + 1) }}</span>
           <div class="pub__body">
             <h3 class="pub__title">{% if pub.url %}<a href="{{ pub.url }}" target="_blank" rel="noopener">{{ pub.title }}</a>{% else %}{{ pub.title }}{% endif %}</h3>
             <p class="pub__authors">{{ pub.authors_html | safe }}</p>
             <p class="pub__venue"><em>{{ pub.venue }}</em>{% if pub.note %} · {{ pub.note }}{% endif %}</p>
-            {%- if pub.is_first_author or pub.is_selected or 'rxiv' in pub.venue | lower %}
             <div class="pub__badges">
               {%- if pub.is_cofirst %}<span class="badge badge--sun">Co-first author</span>{% elif pub.is_first_author %}<span class="badge badge--sun">First author</span>{% endif %}
               {%- if pub.is_selected %}<span class="badge">Selected</span>{% endif %}
               {%- if 'rxiv' in pub.venue | lower %}<span class="badge">Preprint</span>{% endif %}
+              <button class="badge badge--btn" type="button" data-bibtex="{{ pub.bibtex }}" aria-label="Copy BibTeX citation for {{ pub.title }}">BibTeX</button>
             </div>
-            {%- endif %}
           </div>
           {%- if pub.url %}
           <a class="pub__go" href="{{ pub.url }}" target="_blank" rel="noopener" aria-label="Open {{ pub.title }}">{{ arrow(size=15) }}</a>

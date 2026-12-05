@@ -8,13 +8,15 @@
   <section class="intro" id="about" aria-labelledby="intro-name">
     <div class="wrap intro__grid">
       <div class="intro__main">
-        {%- if config.name_native %}
-        <p class="intro__native bn" lang="bn">{{ config.name_native }}</p>
-        {%- endif %}
-        <h1 class="intro__name" id="intro-name">{{ config.name }}</h1>
-        <p class="intro__role">
-          <strong>{{ config.designation }}</strong> · {{ config.affiliation }} · {{ config.location }}
-        </p>
+        <div class="intro__head">
+          {%- if config.name_native %}
+          <p class="intro__native bn" lang="bn">{{ config.name_native }}</p>
+          {%- endif %}
+          <h1 class="intro__name" id="intro-name">{{ config.name }}</h1>
+          <p class="intro__role">
+            <strong>{{ config.designation }}</strong> · <span>{{ config.affiliation }}</span> · <span class="nowrap">{{ config.location }}</span>
+          </p>
+        </div>
 
         <div class="bio prose">
           {%- for paragraph in config.bio %}
@@ -91,7 +93,7 @@
 
         <figure class="fig">
           <div class="fig__bar">
-            <span><strong>Fig. 1</strong> · Double-plotted <em>Drosophila</em> actogram</span>
+            <span><strong>Fig. 1</strong> · Double-plotted actogram</span>
             <span class="fig__tag">Simulated · Interactive</span>
           </div>
           <canvas data-actogram role="img" aria-label="Interactive double-plotted actogram of a fruit fly: seven days in light–dark cycles with morning and evening activity peaks, followed by seven days in constant darkness where peaks drift according to the endogenous period tau."></canvas>
@@ -120,7 +122,7 @@
 
         <figure class="fig">
           <div class="fig__bar">
-            <span><strong>Fig. 2</strong> · Hidden Markov model · Generative simulation</span>
+            <span><strong>Fig. 2</strong> · Four-state HMM · Generative simulation</span>
             <button class="fig__toggle" type="button" data-hmm-toggle aria-pressed="false">Pause</button>
           </div>
           <svg class="hmm__diagram" viewBox="0 0 520 142" aria-hidden="true" data-hmm-diagram>

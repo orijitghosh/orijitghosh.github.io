@@ -103,9 +103,11 @@
     <div class="wrap">
       <div class="foot__horizon">
         <div class="foot__rhythm" aria-label="Circadian cycle: lights on at ZT 00 and lights off at ZT 12">
-          <span class="foot__phase foot__phase--start">ZT 00 · lights on</span>
-          <span class="foot__phase foot__phase--mid">ZT 12 · lights off</span>
-          <span class="foot__phase foot__phase--end">ZT 24</span>
+          <div class="foot__phases">
+            <span class="foot__phase">ZT 00<span class="foot__phase-sub"> · lights on</span></span>
+            <span class="foot__phase foot__phase--mid">ZT 12<span class="foot__phase-sub"> · lights off</span></span>
+            <span class="foot__phase foot__phase--end">ZT 24</span>
+          </div>
           <i class="foot__marker" data-zt-marker aria-hidden="true"></i>
           <span class="sr-only" data-zt-label>Current local Zeitgeber time</span>
         </div>
@@ -119,7 +121,7 @@
           <p class="foot__note">
             {{ (config.footer_note or ('Always happy to chat about circadian rhythms, sleep genetics, <em>Drosophila</em>, or R tools — write to' if is_owner else 'Questions or collaborations — write to')) | safe }}
             <a class="link" href="mailto:{{ config.email }}">{{ config.email }}</a>
-            <button class="copy-chip" type="button" data-copy="{{ config.email }}"><span data-copy-label>copy</span></button>.
+            <button class="copy-chip" type="button" data-copy="{{ config.email }}"><span data-copy-label>copy</span></button>
           </p>
           <p class="foot__tz">
             Currently in {{ config.location }} (<span data-tz-clock data-tz="{{ config.timezone }}">--:--</span> local<span data-tz-you>, <span data-clock-short>--:--</span> for you</span><span data-tz-same hidden>, same timezone as you</span>).

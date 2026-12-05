@@ -225,6 +225,55 @@ def load_csv(
 # Data processors
 # ---------------------------------------------------------------------------
 
+_STOPWORDS = {"a", "an", "the", "of", "in", "on", "for", "and", "to", "with", "why", "from"}
+
+
+def format_bibtex(row: dict) -> str:
+    """Build a clean BibTeX citation (@article or @incollection) for a publication row."""
+    raw_authors = [p.strip() for p in str(row.get("authors", "")).split(";") if p.strip()]
+    bib_authors = []
+    first_surname = "author"
+    for idx, p in enumerate(raw_authors):
+        clean = _unmark(p)
+        if clean.lower() in ("et al.", "et al"):
+            bib_authors.append("others")
+            continue
+        if "," in clean:
+            surname = clean.split(",", 1)[0].strip()
+            bib_authors.append(clean)
+        else:
+            tokens = clean.split()
+            surname = tokens[0] if tokens else "author"
+            bib_authors.append(f"{tokens[0]}, {' '.join(tokens[1:])}" if len(tokens) > 1 else clean)
+        if idx == 0:
+            first_surname = re.sub(r"[^a-z0-9]", "", surname.lower()) or "author"
+
+    year = str(row.get("year", "")).strip()
+    title = str(row.get("title", "")).strip()
+    words = [re.sub(r"[^a-z0-9]", "", w.lower()) for w in title.split()]
+    slug = next((w for w in words if w and w not in _STOPWORDS), words[0] if words else "work")
+    cite_key = f"{first_surname}{year}{slug}"
+
+    venue = str(row.get("venue", "")).strip()
+    note = str(row.get("note", "")).strip()
+    url = str(row.get("url", "")).strip()
+    is_chapter = venue.lower().startswith("in ")
+    entry_type = "incollection" if is_chapter else "article"
+    venue_field = f"  booktitle = {{{venue[3:].strip()}}}" if is_chapter else f"  journal = {{{venue}}}"
+
+    fields = [
+        f"  author = {{{' and '.join(bib_authors)}}}",
+        f"  title = {{{title}}}",
+        venue_field,
+        f"  year = {{{year}}}",
+    ]
+    if is_chapter and note:
+        fields.append(f"  publisher = {{{note}}}")
+    if url:
+        fields.append(f"  url = {{{url}}}")
+    return f"@{entry_type}{{{cite_key},\n" + ",\n".join(fields) + "\n}"
+
+
 def process_publications(
     rows: list[dict],
     bold_patterns: list[str],
@@ -254,6 +303,7 @@ def process_publications(
         row["search_text"] = " ".join(
             str(row.get(k, "")) for k in ("title", "authors", "venue", "note", "year")
         ).replace(";", " ").replace(COFIRST_MARK, "").lower()
+        row["bibtex"] = format_bibtex(row)
 
     return cleaned
 

@@ -219,11 +219,9 @@
           <p class="repo__desc prose">Draws your GitHub history as a bonsai: commits grow foliage, merged PRs ripen into fruit, reviews hang lanterns, and streaks blossom. Served as a single SVG URL for your profile README that redraws daily.</p>
           <div class="repo__foot">
             <ul class="repo__legend" aria-label="Languages">
-              <li style="--c:#e34c26"><i></i>HTML</li>
               <li style="--c:#3178c6"><i></i>TypeScript</li>
               <li style="--c:#ff5a03"><i></i>Astro</li>
               <li style="--c:#f1e05a"><i></i>JavaScript</li>
-              <li style="--c:#663399"><i></i>CSS</li>
             </ul>
             <a class="repo__sublink" href="https://kodama-sigma.vercel.app/" target="_blank" rel="noopener">Live app <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
           </div>
@@ -240,12 +238,12 @@
           <p class="repo__desc prose">Source code for this website—static pages built from CSV spreadsheets with Python and Jinja2, featuring interactive chronobiology figures and a day/night theme.</p>
           <div class="repo__foot">
             <ul class="repo__legend" aria-label="Languages">
-              <li style="--c:#e34c26"><i></i>HTML</li>
+              <li style="--c:#3572A5"><i></i>Python</li>
+              <li style="--c:#a52a22"><i></i>Jinja</li>
               <li style="--c:#f1e05a"><i></i>JavaScript</li>
               <li style="--c:#663399"><i></i>CSS</li>
-              <li style="--c:#a52a22"><i></i>Jinja</li>
-              <li style="--c:#3572A5"><i></i>Python</li>
             </ul>
+            <a class="repo__sublink" href="https://orijitghosh.github.io/" target="_blank" rel="noopener">Live site <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
           </div>
         </article>
       </li>
@@ -259,9 +257,11 @@
     <div class="wrap">
       <div class="foot__horizon">
         <div class="foot__rhythm" aria-label="Circadian cycle: lights on at ZT 00 and lights off at ZT 12">
-          <span class="foot__phase foot__phase--start">ZT 00 · lights on</span>
-          <span class="foot__phase foot__phase--mid">ZT 12 · lights off</span>
-          <span class="foot__phase foot__phase--end">ZT 24</span>
+          <div class="foot__phases">
+            <span class="foot__phase">ZT 00<span class="foot__phase-sub"> · lights on</span></span>
+            <span class="foot__phase foot__phase--mid">ZT 12<span class="foot__phase-sub"> · lights off</span></span>
+            <span class="foot__phase foot__phase--end">ZT 24</span>
+          </div>
           <i class="foot__marker" data-zt-marker aria-hidden="true"></i>
           <span class="sr-only" data-zt-label>Current local Zeitgeber time</span>
         </div>
@@ -275,7 +275,7 @@
           <p class="foot__note">
             Always happy to chat about circadian rhythms, sleep genetics, <em>Drosophila</em>, or R tools — write to
             <a class="link" href="mailto:arijitghosh2009@gmail.com">arijitghosh2009@gmail.com</a>
-            <button class="copy-chip" type="button" data-copy="arijitghosh2009@gmail.com"><span data-copy-label>copy</span></button>.
+            <button class="copy-chip" type="button" data-copy="arijitghosh2009@gmail.com"><span data-copy-label>copy</span></button>
           </p>
           <p class="foot__tz">
             Currently in Bethesda, MD (<span data-tz-clock data-tz="America/New_York">--:--</span> local<span data-tz-you>, <span data-clock-short>--:--</span> for you</span><span data-tz-same hidden>, same timezone as you</span>).
